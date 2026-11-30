@@ -1,0 +1,27 @@
+# Datos
+
+Los archivos de imagen locales en `data/Mosquito_dataset/` están excluidos de Git; no se guardan credenciales. La fuente y los resultados de la auditoría se registran a continuación.
+
+## Fuente y acceso
+
+Fuente indicada por el proyecto: [Mosquitos Classification Images en Kaggle](https://www.kaggle.com/datasets/ahsanatiq/mosquitos-classification-images), versión 1. La ficha de Kaggle describe 3.000 imágenes, organizadas en carpetas `AEDES/`, `ANOPHELES/` y `CULEX/`, y declara licencia MIT. Atribuye la recopilación original a Md. Akmol Masud y cita [MosqVision-3K en Zenodo](https://doi.org/10.5281/zenodo.14238701). La licencia de la ficha de Kaggle no sustituye la verificación de los términos de las fuentes originales de las imágenes.
+
+El conjunto local se encuentra en `data/Mosquito_dataset/`, con una subcarpeta por clase.
+
+La auditoría local encontró 3.000 archivos válidos (1.000 por clase) y cero archivos corruptos. Sin embargo, solo hay 402, 639 y 40 archivos byte-únicos para AEDES, ANOPHELES y CULEX, respectivamente; hay 1.919 copias exactas adicionales. Los hashes perceptuales detectaron 401, 636 y 40 grupos candidatos, sin coincidencias entre clases. Estos grupos son una heurística para prevenir fuga, no una verificación de identidad de ejemplar.
+
+Primero puede ejecutar solo la auditoría y revisar `outputs/data_audit.json`, sin crear particiones:
+
+```powershell
+python -m src.data_pipeline --data-dir data/Mosquito_dataset --audit-only
+```
+
+Después de confirmar conteos y errores, ejecute sin `--audit-only` para generar `data/splits/manifest.csv`. El proceso detecta duplicados exactos y posibles duplicados perceptuales. Los hashes próximos se agrupan para evitar cruces; si una posible coincidencia aparece entre clases, se detiene para revisar etiquetas. Si se dispone de identificadores de ejemplar, escena o sesión, se pueden proporcionar mediante un CSV UTF-8 con columnas `path,group_id`:
+
+```powershell
+python -m src.data_pipeline --data-dir data/Mosquito_dataset --groups-csv data/groups.csv
+```
+
+Las rutas del CSV son relativas a `data/Mosquito_dataset/`. Los grupos explícitos se combinan con la detección de duplicados para evitar cruces entre particiones. Sin metadatos de grupo no se puede garantizar que imágenes distintas del mismo ejemplar queden juntas. La detección perceptual es heurística; revise las coincidencias reportadas antes de usar el manifiesto.
+
+Se generó una partición estratificada sin grupos compartidos: 2.430 entrenamiento, 270 validación y 300 prueba (810/90/100 por clase). La cifra de archivos por clase es equilibrada, pero la diferencia de imágenes byte-únicas implica que las 1.000 entradas por clase no representan 1.000 capturas independientes.

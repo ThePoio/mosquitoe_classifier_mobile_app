@@ -1,0 +1,44 @@
+# Datos y credenciales
+data/*
+!data/README.md
+!data/download_dataset.py
+!data/splits/
+!data/splits/*.csv
+!data/splits/.gitkeep
+*.zip
+*.7z
+*.rar
+.env
+kaggle.json
+
+# Pesos y modelos exportados
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.safetensors
+
+# Salidas generadas; se conservan solo los marcadores de carpeta
+outputs/*
+!outputs/.gitkeep
+
+# Python y entornos
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env/
+*.egg-info/
+
+# Notebooks y herramientas
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporales y sistema operativo
+*.tmp
+*.log
+Thumbs.db
+.DS_Store
