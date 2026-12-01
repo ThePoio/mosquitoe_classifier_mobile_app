@@ -1,4 +1,4 @@
-const CACHE_NAME = "mosquito-classifier-v3";
+const CACHE_NAME = "mosquito-classifier-v4";
 const SHELL_FILES = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {
@@ -36,7 +36,10 @@ self.addEventListener("fetch", (event) => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(request);
       const isNavigation = request.mode === "navigate";
-      if (cached && !isNavigation) {
+      // El modelo se pide primero a la red (el servidor responde 304 si no cambió)
+      // para que reemplazar el .onnx surta efecto; sin conexión se usa la copia en caché.
+      const isModel = url.pathname.endsWith(".onnx");
+      if (cached && !isNavigation && !isModel) {
         return cached;
       }
       try {

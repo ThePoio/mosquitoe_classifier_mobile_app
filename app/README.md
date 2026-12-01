@@ -10,7 +10,13 @@ Desde la raíz del proyecto, con Python 3.12 (compatible con PyTorch 2.5.1), las
 python -m src.export_onnx
 ```
 
-Por defecto, el comando convierte `outputs/comparacion_colab/vit_tiny_patch16_224_ligera/best_model.pt` a `app/public/models/mosquito_classifier.onnx` y comprueba el grafo y la equivalencia numérica con PyTorch. El archivo ONNX no se versiona; hay que volver a generarlo o proporcionarlo al servir la app.
+Por defecto, el comando convierte `outputs/comparacion_colab/vit_tiny_patch16_224_ligera/best_model.pt` a `app/public/models/mosquito_classifier.onnx` y comprueba el grafo y la equivalencia numérica con PyTorch. Para el modelo del notebook con el dataset completo, indica el checkpoint seleccionado; la arquitectura (ViT-Tiny o MobileNetV3) se lee de su `validation_metrics.json`:
+
+```powershell
+python -m src.export_onnx --checkpoint outputs/entrenamiento_completo/<experimento>/best_model.pt
+```
+
+El archivo ONNX no se versiona; hay que volver a generarlo o proporcionarlo al servir la app. **Si falta `app/public/models/mosquito_classifier.onnx`, la app muestra "Se recibió una página HTML en vez del modelo ONNX"**, porque el servidor responde con `index.html` a las rutas inexistentes.
 
 ## Ejecutar y compilar
 

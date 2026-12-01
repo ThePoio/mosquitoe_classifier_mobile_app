@@ -8,7 +8,7 @@ Proyecto académico de visión por computadora para clasificar fotografías de m
 
 | Nombre completo | Código |
 |---|---|
-| Pendiente de completar | Pendiente |
+| José Roberto Torres López | 221455113 |
 
 ## Conjunto de datos
 
