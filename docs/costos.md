@@ -6,7 +6,7 @@ No se ha entrenado el modelo ni se ha desplegado la aplicación. Por ello, no se
 
 ## Entrenamiento
 
-Arquitectura prevista: ViT-Tiny con dos etapas de fine-tuning. El costo dependerá de GPU, batch size, épocas, descargas de pesos y repeticiones de experimentos. Se registrarán hardware, duración, memoria máxima y configuración por ejecución en `outputs/` cuando se realice el entrenamiento.
+El notebook `notebooks/entrenamiento_colab.ipynb` compara ViT-Tiny y MobileNetV3-Small, cada uno con aumentos ligera y completa: cuatro corridas, dos etapas de fine-tuning por corrida. Está pensado para Google Colab con T4; duración, memoria máxima, disponibilidad/cuota de GPU y costos reales quedan pendientes de medir en la sesión de Colab. No se inventan estimaciones. El código guarda hardware/configuración, historiales, checkpoints y métricas en `outputs/` por ejecución.
 
 ## Aplicación
 

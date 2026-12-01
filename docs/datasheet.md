@@ -27,7 +27,7 @@ Proceso de etiquetado, identidad de etiquetadores y definición de género: pend
 
 ## Particiones y prevención de fuga
 
-La partición creada separa 10 % para prueba y, del 90 % restante, 10 % para validación: 2.430/270/300, con 810/90/100 archivos por clase. La semilla fue 42. El manifiesto está en `data/splits/manifest.csv`; la auditoría y candidatos a duplicado están en `outputs/data_audit.json`. Se agruparon duplicados exactos y hashes perceptuales con distancia Hamming ≤ 4, sin grupos compartidos entre particiones. El hash perceptual es heurístico y no identifica por sí mismo fotografías distintas del mismo ejemplar. No se proporcionaron metadatos de ejemplar/escena/sesión, así que no se puede garantizar el agrupamiento de capturas diferentes del mismo mosquito.
+La partición creada separa 10 % para prueba y, del 90 % restante, 10 % para validación: 2.430/270/300, con 810/90/100 archivos por clase. La semilla fue 42. El manifiesto está en `data/splits/manifest.csv`; la auditoría y candidatos a duplicado están en `outputs/data_audit.json`. Se agruparon duplicados exactos y hashes perceptuales con distancia Hamming ≤ 4, sin grupos compartidos entre particiones. Tras eliminar hashes exactos repetidos, train contiene 323/519/32, validation 38/55/4 y test 41/65/4 imágenes únicas por AEDES/ANOPHELES/CULEX. En consecuencia, test evalúa solo cuatro imágenes byte-únicas de CULEX. El hash perceptual es heurístico y no identifica por sí mismo fotografías distintas del mismo ejemplar. No se proporcionaron metadatos de ejemplar/escena/sesión, así que no se puede garantizar el agrupamiento de capturas diferentes del mismo mosquito.
 
 ## Subgrupos y datos ausentes
 

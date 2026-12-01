@@ -21,7 +21,7 @@ La fuente es [Mosquitos Classification Images en Kaggle](https://www.kaggle.com/
 
 ## Modelo y entrenamiento
 
-Arquitectura objetivo: `timm.create_model("vit_tiny_patch16_224", pretrained=True, num_classes=3)`. Se planea comparar entrenamiento de cabeza congelada y fine-tuning completo; aún no se ha ejecutado. Configuración inicial en `configs/config.yaml`.
+Se comparan `timm.create_model("vit_tiny_patch16_224", pretrained=True, num_classes=3)` y `mobilenetv3_small_100` con dos fases (cabeza congelada y fine-tuning completo) y aumentos ligera/completa. La selección se realiza solo por validación y test se evalúa una vez para la opción elegida. El notebook [notebooks/entrenamiento_colab.ipynb](notebooks/entrenamiento_colab.ipynb) está preparado para Colab T4; todavía no se ha ejecutado. La configuración está en `configs/config.yaml`.
 
 ## Rendimiento
 

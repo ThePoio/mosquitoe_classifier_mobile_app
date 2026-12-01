@@ -13,6 +13,7 @@ rutas:
 
 datos:
   tamano_entrada: 224
+  tamano_redimension_validacion: 256
   extensiones:
     - .jpg
     - .jpeg
@@ -44,9 +45,20 @@ entrenamiento:
   label_smoothing: 0.1
   warmup_epocas: 3
   precision_mixta: true
+  num_workers: 2
+  pin_memory: true
   mixup:
     habilitado: false
     alpha: 0.2
+
+a_comparar:
+  modelos:
+    - vit_tiny_patch16_224
+    - mobilenetv3_small_100
+  perfiles_aumento:
+    - ligera
+    - completa
+  seleccion: f1_macro_validacion
 
 aumento:
   configuracion: completa
@@ -59,8 +71,11 @@ aumento:
       habilitado: true
       escala: [0.7, 1.0]
     flip_horizontal: true
+    flip_horizontal_probabilidad: 0.5
     flip_vertical: true
+    flip_vertical_probabilidad: 0.5
     rotaciones_90: true
+    rotacion_probabilidad: 0.5
     rotacion_libre_grados: 15
   fotometrico:
     brillo: 0.2
@@ -68,8 +83,31 @@ aumento:
     saturacion: 0.2
     balance_blancos: 0.1
     desenfoque_gaussiano: 0.15
+    desenfoque_kernel: 3
+    desenfoque_sigma: [0.1, 1.5]
     ruido: 0.02
+    ruido_probabilidad: 0.5
     jpeg_calidad: [35, 95]
+    jpeg_probabilidad: 0.5
+  perfiles:
+    ligera:
+      escala: [0.85, 1.0]
+      flip_vertical: false
+      rotacion_probabilidad: 0.25
+      rotacion_libre: false
+      brillo: 0.1
+      contraste: 0.1
+      saturacion: 0.1
+      balance_blancos: 0.0
+      desenfoque_probabilidad: 0.0
+      ruido: 0.0
+      ruido_probabilidad: 0.0
+      jpeg_probabilidad: 0.0
+      rand_augment: false
+    completa:
+      flip_vertical: true
+      rotacion_libre: true
+      rand_augment: true
 
 evaluacion:
   umbral_confianza_baja: 0.6

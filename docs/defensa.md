@@ -2,13 +2,13 @@
 
 ## Estado
 
-Documento fuente de la presentación. No hay resultados ni demo implementada todavía. El PDF se generará a partir de este Markdown cuando se complete el contenido y se verifique que existe una herramienta de conversión adecuada.
+Documento fuente de la presentación. El notebook comparativo ViT-Tiny/MobileNetV3-Small está implementado para Colab T4, pero aún no se ha ejecutado; por tanto, no hay resultados del modelo ni demo implementada. El PDF se generará a partir de este Markdown cuando se complete el contenido y se verifique que existe una herramienta de conversión adecuada.
 
 ## Estructura propuesta para 12 minutos
 
 1. Problema, usuario y límites (1 min).
 2. Dataset, licencia y control de fuga (2 min).
-3. Arquitectura y comparación experimental (2 min).
+3. Arquitectura y comparación experimental: ViT-Tiny frente a MobileNetV3-Small y aumento ligera/completa, seleccionados con validación (2 min).
 4. Entrenamiento, aumentos y control de sobreajuste (2 min).
 5. Métricas, errores, robustez e interpretabilidad (2 min).
 6. Demo móvil y rendimiento medido (2 min).

@@ -24,19 +24,19 @@ Tras revisar conteos, corrupción y duplicados en el informe, omite `--audit-onl
 
 ## Arquitectura y justificación
 
-La arquitectura objetivo es `vit_tiny_patch16_224`, ajustada con fine-tuning en dos etapas. Se comparará con al menos una alternativa mediante un experimento reproducible antes de afirmar ventajas de exactitud, latencia o tamaño.
+Se compararán `vit_tiny_patch16_224` y `mobilenetv3_small_100` (MobileNetV3-Small) con pesos ImageNet. Para cada modelo se ejecutan los perfiles de aumento ligera y completa; ambas etapas de fine-tuning usan la misma partición y semilla. La selección se basa en F1 macro de validación, pérdida de validación y número de parámetros. Test queda reservado para evaluar una sola vez la configuración seleccionada. No se afirmará que un modelo es mejor para teléfono hasta medirlo también en dispositivos reales.
 
 ```text
 Foto o flujo de cámara
         │
         ▼
 Preprocesamiento ImageNet (224 × 224)
+        ├──► ViT-Tiny ajustado
         │
+        └──► MobileNetV3-Small ajustado
+                    │
         ▼
-ViT-Tiny ajustado (3 clases)
-        │
-        ▼
-Probabilidades ──► clase / confianza baja
+Probabilidades de la arquitectura seleccionada ──► clase / confianza baja
 ```
 
 La aplicación prevista ofrecerá captura de una foto y clasificación continua desde la cámara, de modo que cubra tanto el uso móvil solicitado como el criterio de demo en flujo. Ambos modos requieren que el modelo entrenado y exportado esté disponible.
@@ -57,15 +57,14 @@ La prueba se evaluará una sola vez al final. No se usarán sus resultados para 
 
 ## Instalación y reproducción
 
-La instalación de dependencias y el entrenamiento se realizarán en fases posteriores, tras confirmar el origen y acceso a los datos.
+El ajuste fino está preparado para ejecutarse en Google Colab con GPU T4 desde el notebook [entrenamiento_colab.ipynb](notebooks/entrenamiento_colab.ipynb). El notebook monta Google Drive solo cuando detecta Colab y concentra las rutas editables en una celda.
 
-1. Clona el repositorio y entra a su directorio.
-2. Crea y activa un entorno virtual con Python 3.11.
-3. Instala `requirements.txt` en el entorno de entrenamiento aprobado.
-4. Configura acceso local a Kaggle y descarga los datos siguiendo `data/README.md`.
-5. Ejecuta los comandos de preparación, entrenamiento y evaluación que se documentarán al completar esas fases.
+1. Copia el proyecto y `data/Mosquito_dataset/` a Google Drive, conservando el manifiesto.
+2. En Colab, selecciona **Runtime > Change runtime type > T4 GPU**.
+3. Abre y ejecuta `notebooks/entrenamiento_colab.ipynb` desde la carpeta del proyecto.
+4. Revisa la comparacion por validacion antes de ejecutar la celda final de test.
 
-Las semillas, rutas y parámetros se centralizarán en `configs/config.yaml`. No se subirán imágenes, credenciales ni pesos grandes.
+El notebook instala `timm` y PyYAML solo si no están disponibles; no reemplaza PyTorch de Colab. La ejecución no se ha probado aún en Colab. Las semillas, hiperparámetros y perfiles de aumento se centralizan en `configs/config.yaml`. No se subirán imágenes, credenciales ni pesos grandes.
 
 ## Demo
 
@@ -77,7 +76,8 @@ Pendiente: no se ha grabado ni proporcionado un video de la demo.
 
 ## Limitaciones
 
-- No hay dataset local verificado, evaluación, prueba externa ni métricas.
+- No hay entrenamiento, métricas de modelo ni prueba externa todavía.
+- La clase CULEX tiene solo 40 hashes de imagen byte-únicos entre 1.000 archivos; sus métricas tendrán incertidumbre alta y el entrenamiento no crea nuevas capturas.
 - La prueba con al menos 20 fotos de teléfono requiere fotografías reales y etiquetas verificadas; aún no se ha realizado.
 - No se conocen metadatos para auditoría por subgrupos.
 - No se ha medido latencia en un teléfono ni comprobado el funcionamiento sin conexión.
