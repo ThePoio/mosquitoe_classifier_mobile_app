@@ -1,7 +1,7 @@
 import * as ort from "onnxruntime-web";
 import "./style.css";
 
-const MODEL_URL = "./models/mosquito_classifier.onnx?v=3";
+const MODEL_URL = "./models/mosquito_classifier.onnx";
 const CLASS_NAMES = ["Aedes", "Anopheles", "Culex"];
 const CONFIDENCE_THRESHOLD = 0.6;
 const IMAGE_SIZE = 224;
@@ -43,9 +43,14 @@ function preprocessImage(image) {
     throw new Error("No se pudo leer la imagen. Intenta elegir otra foto.");
   }
 
+  // Igual que validación: Resize(256) del lado corto + CenterCrop(224).
+  // El recorte central de 224 px tras escalar equivale a un recorte de
+  // 224 / escala px en la imagen original.
   const scale = RESIZE_SIZE / Math.min(width, height);
-  const resizedWidth = Math.floor(width * scale);
-  const resizedHeight = Math.floor(height * scale);
+  const cropWidth = IMAGE_SIZE / scale;
+  const cropHeight = IMAGE_SIZE / scale;
+  const sourceX = (width - cropWidth) / 2;
+  const sourceY = (height - cropHeight) / 2;
   const canvas = document.createElement("canvas");
   canvas.width = IMAGE_SIZE;
   canvas.height = IMAGE_SIZE;
@@ -54,10 +59,16 @@ function preprocessImage(image) {
     throw new Error("Este navegador no permite procesar la imagen.");
   }
 
+  context.imageSmoothingEnabled = true;
+  context.imageSmoothingQuality = "high";
   context.drawImage(
     image,
-    (resizedWidth - IMAGE_SIZE) / 2,
-    (resizedHeight - IMAGE_SIZE) / 2,
+    sourceX,
+    sourceY,
+    cropWidth,
+    cropHeight,
+    0,
+    0,
     IMAGE_SIZE,
     IMAGE_SIZE,
   );
@@ -128,7 +139,8 @@ function showResult(probabilities) {
 async function loadModel() {
   setStatus("Cargando el modelo de clasificación en el dispositivo…");
   try {
-    const response = await fetch(MODEL_URL, { cache: "no-store" });
+    // "no-cache" revalida con el servidor (304 si no cambió) en vez de descargar 22 MB cada vez.
+    const response = await fetch(MODEL_URL, { cache: "no-cache" });
     if (!response.ok) {
       throw new Error(`El servidor respondió HTTP ${response.status} al buscar el modelo.`);
     }
@@ -298,7 +310,12 @@ window.addEventListener("pagehide", () => {
   }
 });
 
-if ("serviceWorker" in navigator) {
+if ("serviceWorker" in navigator && import.meta.env.DEV) {
+  // En desarrollo, un service worker en caché serviría versiones viejas de src/*.js.
+  navigator.serviceWorker.getRegistrations().then((registrations) => {
+    registrations.forEach((registration) => registration.unregister());
+  });
+} else if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
       .register("./service-worker.js", { updateViaCache: "none" })
