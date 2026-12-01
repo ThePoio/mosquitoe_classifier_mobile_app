@@ -14,4 +14,4 @@ Una interfaz móvil puede facilitar pruebas rápidas y mostrar incertidumbre. Si
 
 ## Estado de evidencia
 
-El dataset, la comparación de arquitectura, las métricas y las pruebas con teléfonos están pendientes. No se atribuyen beneficios medidos ni resultados empíricos en esta versión.
+El dataset se auditó y comparó; el modelo seleccionado obtuvo exactitud y F1 macro de 1,00 en 110 imágenes de test, con solo cuatro imágenes byte-únicas de CULEX. La PWA está implementada, pero las pruebas con teléfonos y fotos externas siguen pendientes. Estos resultados no demuestran beneficios en condiciones de campo ni generalización.

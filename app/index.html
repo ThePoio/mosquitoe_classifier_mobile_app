@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#123c35" />
+    <meta
+      name="description"
+      content="Clasificación educativa de mosquitos con inferencia local en el dispositivo."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <title>Clasificador de mosquitos</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div>
+          <p class="eyebrow">CLASIFICACIÓN EDUCATIVA</p>
+          <h1>Mosquito ID</h1>
+        </div>
+        <span class="local-badge">En este dispositivo</span>
+      </header>
+
+      <p class="intro">
+        Toma una foto o apunta la cámara para obtener una estimación del género.
+      </p>
+
+      <section class="camera-card" aria-labelledby="camera-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ANÁLISIS DE IMAGEN</p>
+            <h2 id="camera-title">Elige cómo empezar</h2>
+          </div>
+        </div>
+
+        <div class="actions">
+          <label class="button button-primary file-button" for="photo-input">
+            <span aria-hidden="true">＋</span>
+            Tomar o elegir foto
+          </label>
+          <input id="photo-input" type="file" accept="image/*" capture="environment" />
+          <button id="start-camera" class="button button-secondary" type="button" disabled>
+            Usar cámara en vivo
+          </button>
+        </div>
+
+        <div id="preview-frame" class="preview-frame" hidden>
+          <img id="photo-preview" alt="Foto seleccionada para analizar" hidden />
+          <video id="camera-preview" autoplay muted playsinline hidden></video>
+          <div id="preview-placeholder" class="preview-placeholder">
+            La vista previa aparecerá aquí
+          </div>
+        </div>
+
+        <div class="actions secondary-actions">
+          <button id="classify-photo" class="button button-primary" type="button" disabled>
+            Clasificar foto
+          </button>
+          <button id="stop-camera" class="button button-secondary" type="button" hidden>
+            Detener cámara
+          </button>
+        </div>
+      </section>
+
+      <section id="result-card" class="result-card" aria-labelledby="result-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RESULTADO ESTIMADO</p>
+            <h2 id="result-title">Probabilidades por género</h2>
+          </div>
+          <span id="confidence-pill" class="confidence-pill"></span>
+        </div>
+        <p id="result-summary" class="result-summary"></p>
+        <ul id="probability-list" class="probability-list"></ul>
+      </section>
+
+      <p id="app-status" class="status-message" role="status" aria-live="polite">
+        Preparando el modelo local…
+      </p>
+
+      <footer>
+        <p>
+          Solo para aprendizaje. No confirma la especie ni indica riesgo sanitario.
+          Una baja confianza requiere revisión experta.
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

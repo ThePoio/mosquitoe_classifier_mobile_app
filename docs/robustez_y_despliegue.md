@@ -2,7 +2,7 @@
 
 ## Estado de pruebas
 
-No hay modelo entrenado ni se han ejecutado pruebas de robustez, latencia, PWA o teléfonos. No se reportan métricas inventadas.
+El modelo está entrenado y evaluado; la PWA con inferencia ONNX local está implementada y su flujo de foto se probó en navegador. Las pruebas de robustez, latencia y cámara en teléfonos reales siguen pendientes. No se atribuye rendimiento de campo.
 
 ## Protocolo previsto
 
@@ -12,7 +12,7 @@ La prueba fuera de distribución requerida por la rúbrica necesita al menos 50 
 
 ## Despliegue
 
-Se desarrollará una PWA con modo de captura de foto y modo de cámara continuo, ejecutando ONNX Runtime Web si el tamaño y rendimiento del modelo lo permiten. El preprocesamiento debe coincidir con la validación: RGB, resize/crop a 224 × 224 y normalización ImageNet. La cámara requiere HTTPS fuera de `localhost`.
+La PWA implementa captura de foto y cámara continua con ONNX Runtime Web e inferencia local. Requiere exportar el checkpoint seleccionado mediante `python -m src.export_onnx` antes de compilar. El preprocesamiento usa RGB, resize/crop a 224 × 224 y normalización ImageNet. La cámara requiere HTTPS fuera de `localhost`.
 
 ## Latencia y optimización
 

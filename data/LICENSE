@@ -1,0 +1,16 @@
+Dataset: MosqVision-3K / Mosquitos Classification Images
+Creator: Md. Akmol Masud (attribution reported by the dataset source)
+Original source: https://doi.org/10.5281/zenodo.14238701
+Kaggle distribution: https://www.kaggle.com/datasets/ahsanatiq/mosquitos-classification-images
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution:
+"MosqVision-3K by Md. Akmol Masud, distributed as Mosquitos Classification
+Images on Kaggle, licensed under CC BY 4.0. Source:
+https://doi.org/10.5281/zenodo.14238701. Changes: locally audited and used to
+create grouped train/validation/test splits."
+
+The Kaggle metadata lists MIT, while the official dataset license identified
+by this project is CC BY 4.0. The image files are not redistributed here.
+The repository's root LICENSE applies to project software, not the dataset.

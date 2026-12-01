@@ -2,7 +2,7 @@
 
 ## Estado
 
-Documento fuente de la presentación. El notebook comparativo ViT-Tiny/MobileNetV3-Small está implementado para Colab T4, pero aún no se ha ejecutado; por tanto, no hay resultados del modelo ni demo implementada. El PDF se generará a partir de este Markdown cuando se complete el contenido y se verifique que existe una herramienta de conversión adecuada.
+Documento fuente de la presentación. El ajuste fino y la evaluación reservada de ViT-Tiny/MobileNetV3-Small ya se ejecutaron; los resultados están en `outputs/comparacion_colab/`. La PWA con inferencia ONNX local está implementada, pero las pruebas de cámara, latencia y funcionamiento en teléfonos reales siguen pendientes. El PDF se generará a partir de este Markdown cuando se complete el contenido y se verifique que existe una herramienta de conversión adecuada.
 
 ## Estructura propuesta para 12 minutos
 

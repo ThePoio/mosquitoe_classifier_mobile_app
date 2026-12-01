@@ -1,6 +1,7 @@
 # Datos y credenciales
 data/*
 !data/README.md
+!data/LICENSE
 !data/download_dataset.py
 !data/splits/
 !data/splits/*.csv
@@ -42,3 +43,7 @@ htmlcov/
 *.log
 Thumbs.db
 .DS_Store
+
+# Aplicación web
+app/node_modules/
+app/dist/

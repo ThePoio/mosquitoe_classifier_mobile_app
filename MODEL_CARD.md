@@ -2,7 +2,7 @@
 
 ## Estado
 
-**En preparación.** No se ha entrenado ni evaluado un modelo en este repositorio. No hay métricas que reportar.
+**Entrenado y evaluado; validación externa pendiente.** Se ejecutó el ajuste fino y la evaluación reservada descrita abajo. No se ha probado aún con fotos nuevas ni medido en teléfonos reales.
 
 ## Uso previsto
 
@@ -17,15 +17,15 @@ Demostración académica de clasificación de imágenes en las clases Aedes, Ano
 
 ## Datos
 
-La fuente es [Mosquitos Classification Images en Kaggle](https://www.kaggle.com/datasets/ahsanatiq/mosquitos-classification-images), versión 1, con licencia MIT declarada en la ficha; los términos de las fuentes originales aún requieren revisión. La auditoría local encontró 1.000 archivos válidos por clase y ninguno corrupto, pero solo 402/639/40 hashes SHA-256 únicos para AEDES/ANOPHELES/CULEX. Se detectaron 1.919 copias exactas adicionales. Estos datos y sus limitaciones se detallan en [docs/datasheet.md](docs/datasheet.md).
+La fuente es [Mosquitos Classification Images en Kaggle](https://www.kaggle.com/datasets/ahsanatiq/mosquitos-classification-images), versión 1. La licencia oficial del dataset verificada por el proyecto es [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode); la atribución está en [data/LICENSE](data/LICENSE). La ficha de Kaggle muestra MIT en sus metadatos; los términos de las plataformas de origen citadas aún deben revisarse antes de redistribuir imágenes o derivados. La auditoría local encontró 1.000 archivos válidos por clase y ninguno corrupto, pero solo 402/639/40 hashes SHA-256 únicos para AEDES/ANOPHELES/CULEX. Se detectaron 1.919 copias exactas adicionales. Estos datos y sus limitaciones se detallan en [docs/datasheet.md](docs/datasheet.md).
 
 ## Modelo y entrenamiento
 
-Se comparan `timm.create_model("vit_tiny_patch16_224", pretrained=True, num_classes=3)` y `mobilenetv3_small_100` con dos fases (cabeza congelada y fine-tuning completo) y aumentos ligera/completa. La selección se realiza solo por validación y test se evalúa una vez para la opción elegida. El notebook [notebooks/entrenamiento_colab.ipynb](notebooks/entrenamiento_colab.ipynb) está preparado para Colab T4; todavía no se ha ejecutado. La configuración está en `configs/config.yaml`.
+Se compararon `vit_tiny_patch16_224` y `mobilenetv3_small_100` con dos fases (cabeza congelada y fine-tuning completo) y aumentos ligera/completa. Se seleccionó `vit_tiny_patch16_224` con aumento ligero por validación y se evaluó el test reservado una sola vez. Los pesos y métricas de esta ejecución están en `outputs/comparacion_colab/`; la configuración está en `configs/config.yaml`.
 
 ## Rendimiento
 
-Exactitud, F1 macro, métricas por clase, matriz de confusión, calibración, robustez y latencia: **pendientes**. No usar la ausencia de cifras como evidencia de buen rendimiento.
+En test se midieron exactitud 1,00 y F1 macro 1,00 (110 imágenes; ECE 0,064). La muestra de test incluye solo 41 AEDES, 65 ANOPHELES y 4 CULEX byte-únicos; por ello, estos valores no demuestran generalización, en especial para CULEX. Robustez, calibración externa y latencia en teléfonos siguen pendientes. Ver [outputs/comparacion_colab/test_metrics.json](outputs/comparacion_colab/test_metrics.json) para métricas completas.
 
 ## Sesgos y limitaciones
 
@@ -33,4 +33,4 @@ La cobertura de fuentes, dispositivos, fondos, iluminación, regiones, etapas de
 
 ## Mitigaciones previstas
 
-Verificar licencias y etiquetas; inspeccionar calidad y duplicados; particionar de forma estratificada y agrupada cuando los datos lo permitan; evaluar subgrupos solo con metadatos reales; publicar errores y limitaciones; avisar en la interfaz ante confianza baja; y restringir el uso a fines educativos hasta contar con validación externa.
+Documentar las licencias y revisar los términos de las fuentes originales; inspeccionar calidad y duplicados; particionar de forma estratificada y agrupada cuando los datos lo permitan; evaluar subgrupos solo con metadatos reales; publicar errores y limitaciones; avisar en la interfaz ante confianza baja; y restringir el uso a fines educativos hasta contar con validación externa.

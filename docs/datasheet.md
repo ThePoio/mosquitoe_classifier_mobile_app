@@ -8,10 +8,10 @@ La auditoría local de `data/Mosquito_dataset/` encontró 3.000 archivos válido
 
 - Plataforma: [Kaggle, Mosquitos Classification Images](https://www.kaggle.com/datasets/ahsanatiq/mosquitos-classification-images), versión 1.
 - Fuente original citada por Kaggle: Masud, M. A. (2024), [MosqVision-3K en Zenodo](https://doi.org/10.5281/zenodo.14238701), publicado el 28 de noviembre de 2024.
-- Licencia declarada en la ficha de Kaggle: MIT. Los términos de las plataformas de origen que contribuyeron imágenes deben confirmarse antes de redistribuir imágenes o derivados.
+- La licencia oficial del dataset verificada por el proyecto es [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode); ver [data/LICENSE](../data/LICENSE) para la atribución. La ficha de Kaggle muestra MIT en sus metadatos, una discrepancia que se documenta sin tratar la licencia del software del repositorio como licencia de los datos.
 - La ficha de Zenodo menciona MosquitoAlert.com, Mendeley Data, IEEE DataPort y Dryad Digital Repository como fuentes; no se ha verificado la licencia de cada fuente.
 - La misma ficha de Zenodo declara 3.000 imágenes, pero sus cantidades listadas por fuente (1.234 + 876 + 748 + 600) suman 3.458. No se puede determinar desde esa ficha si hay solapamientos; prevalecerá el conteo del archivo descargado y esta discrepancia no se resolverá inventando una cifra.
-- Redistribución: no autorizada ni prevista dentro de este repositorio.
+- Redistribución de las imágenes: no prevista dentro de este repositorio. Antes de redistribuirlas o publicar derivados, deben revisarse también los términos de las plataformas fuente mencionadas por Zenodo.
 
 ## Contenido y selección
 
@@ -35,4 +35,4 @@ Metadatos de fuente, dispositivo, iluminación, fondo, fecha y condiciones: no d
 
 ## Limitaciones
 
-La representatividad frente a fotos de teléfonos, usuarios y condiciones de campo está pendiente de evaluarse. Las etiquetas de género pueden contener errores o ambigüedad. La licencia debe verificarse antes de usar o publicar derivados.
+La representatividad frente a fotos de teléfonos, usuarios y condiciones de campo está pendiente de evaluarse. Las etiquetas de género pueden contener errores o ambigüedad. Aunque la licencia oficial del dataset se identificó como CC BY 4.0, deben revisarse también los términos de las plataformas fuente mencionadas por Zenodo antes de redistribuir imágenes o derivados.

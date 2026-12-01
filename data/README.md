@@ -4,7 +4,7 @@ Los archivos de imagen locales en `data/Mosquito_dataset/` están excluidos de G
 
 ## Fuente y acceso
 
-Fuente indicada por el proyecto: [Mosquitos Classification Images en Kaggle](https://www.kaggle.com/datasets/ahsanatiq/mosquitos-classification-images), versión 1. La ficha de Kaggle describe 3.000 imágenes, organizadas en carpetas `AEDES/`, `ANOPHELES/` y `CULEX/`, y declara licencia MIT. Atribuye la recopilación original a Md. Akmol Masud y cita [MosqVision-3K en Zenodo](https://doi.org/10.5281/zenodo.14238701). La licencia de la ficha de Kaggle no sustituye la verificación de los términos de las fuentes originales de las imágenes.
+Fuente indicada por el proyecto: [Mosquitos Classification Images en Kaggle](https://www.kaggle.com/datasets/ahsanatiq/mosquitos-classification-images), versión 1. La ficha de Kaggle describe 3.000 imágenes, organizadas en carpetas `AEDES/`, `ANOPHELES/` y `CULEX/`, y declara licencia MIT en sus metadatos. La licencia oficial del dataset que se verificó es [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode); sus términos de atribución se resumen en [LICENSE](LICENSE). Se atribuye la recopilación original a Md. Akmol Masud y se cita [MosqVision-3K en Zenodo](https://doi.org/10.5281/zenodo.14238701). La licencia del código de este repositorio no sustituye la licencia del dataset, y no se redistribuyen aquí las imágenes.
 
 El conjunto local se encuentra en `data/Mosquito_dataset/`, con una subcarpeta por clase.
 
