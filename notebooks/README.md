@@ -1,9 +1,22 @@
 # Notebooks
 
-El notebook [entrenamiento_colab.ipynb](entrenamiento_colab.ipynb) compara ViT-Tiny y MobileNetV3-Small en Google Colab con T4, ambos bajo aumentos ligera y completa. No se ha ejecutado todavía en Colab; no hay resultados ni métricas generadas.
+| Notebook | Partición | Estado |
+|---|---|---|
+| [entrenamiento_colab.ipynb](entrenamiento_colab.ipynb) | Filtrada (`manifest.csv`, duplicados eliminados) | Plantilla sin salidas |
+| [entrenamiento_colab_terminado.ipynb](entrenamiento_colab_terminado.ipynb) | Filtrada | Ejecutado en Colab T4; resultados en `outputs/comparacion_colab/` |
+| [entrenamiento_completo_colab.ipynb](entrenamiento_completo_colab.ipynb) | Sin filtrar (`manifest_completo.csv`, 2.430 / 270 / 300) | Plantilla sin salidas |
+| [entrenamiento_completo_ejecutado_colab.ipynb](entrenamiento_completo_ejecutado_colab.ipynb) | Sin filtrar | Ejecutado en Colab T4 sin errores; **modelo desplegado**; resultados en `outputs/entrenamiento_completo/` |
 
-Para lanzarlo, copia el proyecto y el dataset local a Google Drive, selecciona una T4 en Colab y ajusta las rutas en la única celda de configuración. El notebook evalúa test una sola vez después de seleccionar por validación. Revisa la limitación de solo 40 hashes de imagen únicos de CULEX antes de interpretar métricas.
+Los dos flujos comparan ViT-Tiny y MobileNetV3-Small, cada uno con aumento ligero y completo. Seleccionan por F1 macro de validación y evalúan la prueba una sola vez.
 
-## Entrenamiento con el dataset completo
+El flujo sin filtrar además:
+- Audita el dataset.
+- Genera la partición estratificada con semilla 42.
+- Mide la fuga por copias exactas entre particiones.
+- Reporta la "prueba limpia".
 
-[entrenamiento_completo_colab.ipynb](entrenamiento_completo_colab.ipynb) repite el fine-tuning de ViT-Tiny y MobileNetV3-Small (perfiles ligera y completa) **sin deduplicar**, con las 3.000 imágenes y la partición estratificada 2.430 / 270 / 300 (semilla 42) guardada en `data/splits/manifest_completo.csv`. Como el dataset contiene muchos archivos idénticos, el notebook mide la fuga entre particiones y reporta, además de la prueba completa, las métricas sobre la "prueba limpia" (imágenes de prueba sin copia en entrenamiento ni validación). Salidas en `outputs/entrenamiento_completo/` y figuras en `docs/figuras/entrenamiento_completo/`.
+La comparación entre ambos flujos y la justificación de la elección están en [docs/analisis_resultados.md](../docs/analisis_resultados.md).
+
+Para ejecutarlos, copia el proyecto y `data/Mosquito_dataset/` a Google Drive, selecciona una T4 y ajusta las rutas en la única celda de configuración.
+
+**Pendiente (criterio B4):** un notebook de exploración con la gráfica de distribución de clases y la estrategia frente al desbalance. La gráfica ya se genera en `docs/figuras/datos/distribucion_clases.png` con `python -m src.analisis_resultados`.

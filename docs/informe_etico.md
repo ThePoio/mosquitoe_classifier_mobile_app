@@ -1,24 +1,53 @@
 # Informe ético
 
-## Uso y límites
+## 1. Uso previsto y límites
 
-El prototipo tiene fines académicos y educativos. No identifica especies con autoridad, no detecta patógenos y no está validado para decisiones clínicas, sanitarias, ambientales o regulatorias.
+La aplicación apoya a brigadas de control de vectores a **priorizar** especímenes de mosquito por género (*Aedes*, *Anopheles*, *Culex*), para detectar con rapidez la presencia de géneros inesperados en una zona (ver `caso_sector.md`). No es una herramienta de diagnóstico ni de vigilancia oficial:
 
-## Riesgos de error
+- No confirma la especie, la infección por patógenos ni la resistencia a insecticidas.
+- No ha sido validada con fotos de campo; las métricas internas (100 %) están infladas por duplicados y por un atajo de fondo (`analisis_resultados.md`).
+- Toda decisión de rotar insecticidas o alertar a servicios de salud debe pasar por confirmación entomológica de laboratorio.
 
-- Un falso positivo puede etiquetar incorrectamente un género y propagar una conclusión errónea.
-- Un falso negativo puede ocultar un género que el usuario esperaba observar.
-- La confianza del modelo puede estar mal calibrada y no representa certeza experta.
-- Si las imágenes de entrenamiento comparten fondos, fuente o condiciones, el modelo podría aprender atajos visuales y fallar en otros contextos.
+## 2. Riesgos de los errores y quién los sufre
 
-## Personas afectadas y mitigaciones
+| Error | Ejemplo | Consecuencia | Quién se perjudica |
+|---|---|---|---|
+| **Falso negativo de un género inesperado** | Un *Anopheles* en zona de *Aedes* se clasifica como *Aedes* | No se detecta la invasión; no se rotan insecticidas ni se prepara el sistema de salud para paludismo; casos que se diagnostican tarde | **Población de la zona**, sobre todo grupos con menor acceso a servicios de salud; personal de salud que recibe casos sin preparación |
+| **Falso positivo de un género inesperado** | Un *Culex* se clasifica como *Anopheles* | Alarma injustificada; envíos innecesarios a laboratorio; posible rotación prematura de insecticidas, con su costo y su presión de selección de resistencias | **Programa de control** (presupuesto, tiempo del laboratorio); **ambiente** (uso de insecticidas); confianza de la comunidad en las brigadas |
+| **Clasificar algo que no es mosquito** (otro insecto, foto borrosa) | La app siempre responde uno de los tres géneros | Conclusión falsa si se ignora el aviso de baja confianza | Brigada y coordinación que actúan sobre un dato espurio |
+| **Confianza mal interpretada** | El usuario toma "93 %" como certeza | Se omite la confirmación de laboratorio | Población de la zona |
 
-Estudiantes, docentes y personas que observen o utilicen la demo pueden beneficiarse de una herramienta didáctica, pero también recibir una clasificación incorrecta. Se mostrarán probabilidades y advertencia de baja confianza, se presentarán limitaciones, se evitará lenguaje diagnóstico y se solicitará revisión experta para cualquier uso fuera del aula.
+En vigilancia, **el falso negativo de un género inesperado es el error más costoso**, porque retrasa la respuesta sanitaria. El falso positivo cuesta dinero y tiempo, pero el laboratorio lo corrige.
 
-## Equidad y privacidad
+## 3. Quién se beneficia
 
-La representación por fuente, dispositivo y condiciones se desconoce hasta inspeccionar los metadatos. No se publicarán credenciales ni imágenes de datos protegidos por licencias. Para fotos nuevas se evitará capturar personas y se obtendrá permiso cuando corresponda.
+- **Brigadas:** respuesta más rápida en campo y sin conexión.
+- **Coordinación de vigilancia:** priorización de muestras para el laboratorio.
+- **Población:** detección más temprana de cambios en la composición de vectores, *si* el modelo se valida en campo.
 
-## Estado
+## 4. Sesgos identificados
 
-La revisión de etiquetas, auditoría de subgrupos y evaluación de impactos están pendientes; no se atribuyen resultados a pruebas aún no realizadas.
+1. **Fondo como atajo.** En el dataset cada género aparece sobre un fondo característico. Con solo el fondo visible, el modelo acierta el 100 % de *Anopheles* y *Culex*. En campo, con fondos distintos, el rendimiento puede caer y los errores se concentrarían en esos géneros.
+2. **Poca diversidad de *Culex*.** Solo hay 40 fotos únicas, repetidas hasta 1.000 archivos. El modelo conoce muy pocos ejemplares de *Culex* y no hay imágenes de prueba de *Culex* que no estén en entrenamiento.
+3. **Origen geográfico y de captura desconocido.** No hay metadatos de país, dispositivo ni especie. Las especies del mismo género cambian por región, y un modelo entrenado con especies de otras regiones puede fallar con las locales.
+4. **Mosquitos muertos y en buen estado.** El dataset muestra especímenes completos sobre superficies planas. Los especímenes dañados de trampa (sin patas, alas rotas) no están representados.
+
+## 5. Mitigaciones
+
+Implementadas:
+- **Aviso de confianza baja** (umbral 0,6) en la interfaz, con mensaje de revisión experta, y probabilidades de las tres clases siempre visibles.
+- **Lenguaje no diagnóstico** en la app ("estimación", "no confirma especie ni riesgo sanitario").
+- **Reporte honesto de la fuga**: siempre se reporta la prueba limpia junto a la prueba completa, y se documenta el atajo de fondo.
+- **Inferencia local**: las fotos no salen del teléfono.
+
+Propuestas, antes de cualquier piloto:
+- **Guía de captura** visible en la app (pendiente): mosquito centrado, fondo uniforme, buena iluminación, sin zoom digital. Reduce la variabilidad del fondo.
+- **Prueba fuera de distribución** con al menos 50 fotos de campo por género, sobre fondos variados, etiquetadas por entomología.
+- **Aumento de fondo**: recortar el mosquito y componerlo sobre fondos aleatorios durante el entrenamiento, para romper el atajo.
+- **Clase "no reconocido"** o detección de fuera de distribución, para no forzar una de tres respuestas.
+- **Protocolo operativo**: un género inesperado o una confianza baja siempre implican confirmación de laboratorio. Nunca se rota insecticida solo con la app.
+
+## 6. Privacidad y datos
+
+- El dataset no contiene personas ni datos personales. Licencia CC BY 4.0 (ver `data/LICENSE`).
+- Las fotos que tomen las brigadas pueden incluir accidentalmente personas o viviendas. Como la inferencia es local y la app no sube imágenes, no se recolectan. Si en el futuro se guardan fotos para reentrenar, hará falta consentimiento y anonimización.

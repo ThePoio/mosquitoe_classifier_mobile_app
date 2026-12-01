@@ -25,3 +25,8 @@ python -m src.data_pipeline --data-dir data/Mosquito_dataset --groups-csv data/g
 Las rutas del CSV son relativas a `data/Mosquito_dataset/`. Los grupos explícitos se combinan con la detección de duplicados para evitar cruces entre particiones. Sin metadatos de grupo no se puede garantizar que imágenes distintas del mismo ejemplar queden juntas. La detección perceptual es heurística; revise las coincidencias reportadas antes de usar el manifiesto.
 
 Se generó una partición estratificada sin grupos compartidos: 2.430 entrenamiento, 270 validación y 300 prueba (810/90/100 por clase). La cifra de archivos por clase es equilibrada, pero la diferencia de imágenes byte-únicas implica que las 1.000 entradas por clase no representan 1.000 capturas independientes.
+
+## Particiones versionadas
+
+- `splits/manifest.csv`: partición **filtrada** de `src/data_pipeline.py`. Agrupa duplicados exactos y perceptuales, y el entrenamiento usa una imagen por hash.
+- `splits/manifest_completo.csv`: partición **sin filtrar** del notebook `entrenamiento_completo_colab.ipynb`. Es estratificada por archivo, 2.430 / 270 / 300 con semilla 42, y la usa el modelo desplegado. Su fuga se mide y se reporta en `docs/analisis_resultados.md`.
